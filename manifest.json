@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Really",
+  "version": "0.1.0",
+  "description": "Pause before impulse purchases and find better deals.",
+  "permissions": ["storage", "tabs"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "src/background/service-worker.js", "type": "module" },
+  "action": { "default_popup": "src/popup/popup.html" },
+  "content_scripts": [{
+    "matches": ["<all_urls>"],
+    "js": ["src/content/site-detection.js", "src/content/intervention.js"],
+    "run_at": "document_idle"
+  ]
+}
